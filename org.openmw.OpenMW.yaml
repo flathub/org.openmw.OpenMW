@@ -85,8 +85,8 @@ modules:
     sources:
       - type: archive
         url: 
-          https://github.com/openmw/osg/archive/d828aad61bf496925f2c2810057edfbc0d74b27.tar.gz
-        sha256: ef69d8826ccf592e77336773b8d1b305687653d9d59f43422e4ef57c028d9cc7
+          https://github.com/openmw/osg/archive/75b26743b57691d9c285e322aaae4908f1a6c103.tar.gz
+        sha256: dfcd5e0de74155d9c7747e311208031e9f03055f12cf87b0d436f5415a285d62
         x-checker-data:
           type: json
           url: https://api.github.com/repos/openmw/osg/branches/3.6
