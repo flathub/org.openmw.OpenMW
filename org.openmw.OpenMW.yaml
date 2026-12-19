@@ -210,8 +210,8 @@ modules:
     sources:
       - type: git
         url: https://gitlab.com/OpenMW/openmw.git
-        tag: openmw-52-rc3
-        commit: e1f80dc736788f1c8443705168f4ae11a1327800
+        tag: openmw-52-rc4
+        commit: f5641620fc052991563a42dc4b79923d0ebf1097
       - type: shell
         commands:
           - sed -i 's:>org.openmw.launcher.desktop<:>org.openmw.OpenMW.desktop<:'
