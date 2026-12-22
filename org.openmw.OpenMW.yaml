@@ -39,8 +39,8 @@ modules:
     sources:
       - type: archive
         url: 
-          https://github.com/boostorg/boost/releases/download/boost-1.92.0/boost-1.92.0-b2-nodocs.tar.xz
-        sha256: ea7b982002cc9dfbe59b0b217b206f470dc75f3de0bb2973d844118934d82411
+          https://github.com/boostorg/boost/releases/download/boost-1.93.0/boost-1.93.0-b2-nodocs.tar.xz
+        sha256: 1baff5ff15cf3a36b09711761b2487bab4ad8a32b752419e60ea0c99ee04320f
         x-checker-data:
           type: anitya
           project-id: 6845
@@ -85,8 +85,8 @@ modules:
     sources:
       - type: archive
         url: 
-          https://github.com/openmw/osg/archive/e568aace1e62de021df9955c62429cbe55516fd3.tar.gz
-        sha256: 03f14ebb0a4ff34c41128aa2a2ecef90e0276b19c94811fb24eb110a59139ff3
+          https://github.com/openmw/osg/archive/39a9afe857446dba31d9d695a3d83b832f7b959c.tar.gz
+        sha256: e6cbeb6c769ad0314905d0108197b099a286e5137e62dbfac45449ba863f58dd
         x-checker-data:
           type: json
           url: https://api.github.com/repos/openmw/osg/branches/3.6
@@ -132,10 +132,11 @@ modules:
       - type: archive
         url: https://github.com/MyGUI/mygui/archive/refs/tags/MyGUI3.4.4.tar.gz
         sha256: 2b4b87c5c04cd9a33413d0ccebc1aa03b56c72873901633c85be2652ceb6785b
-        x-checker-data:
-          type: anitya
-          project-id: 12280
-          url-template: https://github.com/MyGUI/mygui/archive/refs/tags/MyGUI$version.tar.gz
+        # Needs new OpenMW release to be able to upgrade further
+        # x-checker-data:
+        #   type: anitya
+        #   project-id: 12280
+        #   url-template: https://github.com/MyGUI/mygui/archive/refs/tags/v$version.tar.gz
 
   - name: libunshield
     buildsystem: cmake-ninja
@@ -190,8 +191,8 @@ modules:
       # LuaJIT uses a rolling tag, so download based on the commit hash instead of the tag name
       - type: archive
         url: 
-          https://github.com/LuaJIT/LuaJIT/archive/8ca762976ebc85ad9bde3e15f147a7e326e0dd01.tar.gz
-        sha256: 3154fa4578724101cdaadb9356c7e2944a47920c68dae584be3d53d5cc6ba01e
+          https://github.com/LuaJIT/LuaJIT/archive/b82d612fe6d4d9901e63cb9fb9d7ddd201b03180.tar.gz
+        sha256: f3d3ac2702e8fac5e7db30d8ac8092e5180113f769d6f5ae0ac88d1f79c2ae9e
         x-checker-data:
           type: json
           url: https://api.github.com/repos/LuaJIT/LuaJIT/branches/v2.1
