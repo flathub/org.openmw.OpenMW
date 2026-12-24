@@ -211,8 +211,8 @@ modules:
     sources:
       - type: git
         url: https://gitlab.com/OpenMW/openmw.git
-        tag: openmw-0.51.0
-        commit: f4bec41444214a7903bebd178389ca22ca13f646
+        tag: openmw-0.52.0
+        commit: 6624b6b9355a58d3f6f79a629c9694d904dc1b3c
       - type: shell
         commands:
           - sed -i 's:>org.openmw.launcher.desktop<:>org.openmw.OpenMW.desktop<:'
