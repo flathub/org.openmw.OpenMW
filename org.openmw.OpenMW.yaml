@@ -65,7 +65,7 @@ modules:
     buildsystem: cmake-ninja
     config-opts:
       - -DCMAKE_BUILD_TYPE=Release
-      - -DOSG_USE_FLOAT_MATRIX=1
+      - -DOSG_USE_FLOAT_MATRIX=0
       - -DOSG_USE_FLOAT_PLANE=1
       - -DBUILD_OSG_PLUGINS_BY_DEFAULT=0
       - -DBUILD_OSG_PLUGIN_BMP=1
@@ -73,6 +73,7 @@ modules:
       - -DBUILD_OSG_PLUGIN_DDS=1
       - -DBUILD_OSG_PLUGIN_FREETYPE=1
       - -DBUILD_OSG_PLUGIN_JPEG=1
+      - -DBUILD_OSG_PLUGIN_KTX=1
       - -DBUILD_OSG_PLUGIN_OSG=1
       - -DBUILD_OSG_PLUGIN_PNG=1
       - -DBUILD_OSG_PLUGIN_TGA=1
@@ -182,22 +183,54 @@ modules:
           project-id: 5284
           url-template: https://github.com/jbeder/yaml-cpp/archive/yaml-cpp-$version.tar.gz
 
-  - name: luajit
-    buildsystem: simple
-    build-commands:
-      - make PREFIX=/app
-      - make install PREFIX=/app
+  # Bump Vulkan headers+loader, until KDE platform 6.12
+  - name: vulkan-headers
+    buildsystem: cmake-ninja
+    config-opts:
+      - -DVULKAN_HEADERS_ENABLE_TESTS=no
     sources:
-      # LuaJIT uses a rolling tag, so download based on the commit hash instead of the tag name
       - type: archive
-        url: 
-          https://github.com/LuaJIT/LuaJIT/archive/b82d612fe6d4d9901e63cb9fb9d7ddd201b03180.tar.gz
-        sha256: f3d3ac2702e8fac5e7db30d8ac8092e5180113f769d6f5ae0ac88d1f79c2ae9e
+        url: https://github.com/KhronosGroup/Vulkan-Headers/archive/v1.4.357.tar.gz
+        sha256: 7dc0dbcf1d49dd3d7da3761c251c6097dfbaac475321a4a8a99269d3d5abecdc
         x-checker-data:
-          type: json
-          url: https://api.github.com/repos/LuaJIT/LuaJIT/branches/v2.1
-          version-query: .commit.sha
-          url-query: '"https://github.com/LuaJIT/LuaJIT/archive/" + $version + ".tar.gz"'
+          type: anitya
+          project-id: 5284
+          url-template: https://github.com/KhronosGroup/Vulkan-Headers/archive/v$version.tar.gz
+  - name: vulkan-loader
+    buildsystem: cmake-ninja
+    sources:
+      - type: archive
+        url: https://github.com/KhronosGroup/Vulkan-Loader/archive/v1.4.357.tar.gz
+        sha256: 54fa49715782b919092c8353a8a7656180cad1a1b6879b61845e77c261edb2e7
+        x-checker-data:
+          type: anitya
+          project-id: 230557
+          url-template: https://github.com/KhronosGroup/Vulkan-Loader/archive/v$version.tar.gz
+
+  - name: vulkan-memory-allocator
+    buildsystem: cmake-ninja
+    config-opts:
+      - -DVMA_BUILD_DOCUMENTATION=no
+      - -DVMA_BUILD_SAMPLES=no
+    sources:
+      - type: archive
+        url: https://github.com/GPUOpen-LibrariesAndSDKs/VulkanMemoryAllocator/archive/v3.5.0.tar.gz
+        sha256: c5f3db848fca9cb9726b41f256cc3007773321fa92a86d1e0902e66474e8a9e3
+        x-checker-data:
+          type: anitya
+          project-id: 369620
+          url-template: https://github.com/GPUOpen-LibrariesAndSDKs/VulkanMemoryAllocator/archive/v$version.tar.gz
+
+  - name: glm
+    buildsystem: cmake-ninja
+    sources:
+      - type: archive
+        url: https://github.com/g-truc/glm/archive/1.0.3.tar.gz
+        sha256: 6775e47231a446fd086d660ecc18bcd076531cfedd912fbd66e576b118607001
+        x-checker-data:
+          type: anitya
+          project-id: 1181
+          url-template: https://github.com/g-truc/glm/archive/$version.tar.gz
 
   - name: openmw
     builddir: true
@@ -207,12 +240,32 @@ modules:
       - -DBUILD_BSATOOL=no
       - -DBUILD_ESMTOOL=no
       - -DICONDIR=/app/share/icons
+      - -DOPENMW_USE_SYSTEM_GLM=yes
+      - -DOPENMW_USE_SYSTEM_GLSLANG=yes
       - -DOPENMW_USE_SYSTEM_RECASTNAVIGATION=yes
+      - -DOPENMW_USE_SYSTEM_VMA=yes
+      - -DOPENMW_USE_SYSTEM_VULKAN_HEADERS=yes
+      - -DOPENMW_USE_VULKAN=yes
     sources:
       - type: git
-        url: https://gitlab.com/OpenMW/openmw.git
-        tag: openmw-52-rc4
-        commit: f5641620fc052991563a42dc4b79923d0ebf1097
+        url: https://gitlab.com/OursCodeur/openmw.git
+        branch: clockwork-alpha
+      - type: archive
+        url: https://github.com/luau-lang/luau/archive/0.751.tar.gz
+        sha256: d3646b335c301c2a178ebf4569d4e850941a98ae0a48c53e23d60ce002302112
+        dest: extern/luau
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/luau-lang/luau/releases/latest
+          version-query: .tag_name
+          timestamp-query: .published_at
+          url-query: '"https://github.com/luau-lang/luau/archive/" + $version + ".tar.gz"'
+      - type: patch
+        path: clockwork-flatpak.patch
+      # The Vulkan version test finds the platform loader instead of the application one, so drop the version requirement to the one in the platform during generation
+      - type: shell
+        commands:
+          - sed -e 's/1.4.335/1.4.321/' -i CMakeLists.txt
       - type: shell
         commands:
           - sed -i 's:>org.openmw.launcher.desktop<:>org.openmw.OpenMW.desktop<:'

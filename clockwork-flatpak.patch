@@ -1,0 +1,20 @@
+diff --git a/extern/CMakeLists.txt b/extern/CMakeLists.txt
+index 2a3e4d1bf8..f7c4b4952b 100644
+--- a/extern/CMakeLists.txt
++++ b/extern/CMakeLists.txt
+@@ -11,14 +11,7 @@ set(LUAU_BUILD_CLI OFF CACHE BOOL "")
+ set(LUAU_BUILD_TESTS OFF CACHE BOOL "")
+ set(LUAU_EXTERN_C OFF CACHE BOOL "" FORCE)
+ 
+-include(FetchContent)
+-FetchContent_Declare(luau
+-    URL https://github.com/luau-lang/luau/archive/658989e5a686c2983fc47bbf28c20a4733aef232.tar.gz
+-    URL_HASH SHA512=2a9659ffbf9e91624df9a3d1a20aedcc6f86e2c2d11a5bd9d7930582aa216b7cd9ca1a5938200715040a922d3c878fd98b0f539402b96ffafa9e65eac5dc84e2
+-    SOURCE_DIR fetched/luau
+-    SYSTEM EXCLUDE_FROM_ALL
+-)
+-FetchContent_MakeAvailable(luau)
++add_subdirectory(luau)
+ 
+ # Keep the full userdata tag range available to OpenMW bindings.
+ target_compile_definitions(Luau.VM PUBLIC LUA_UTAG_LIMIT=254)
