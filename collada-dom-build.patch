@@ -9,6 +9,17 @@
  
  message(STATUS "found boost version: ${Boost_VERSION}")
 
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -220,7 +220,7 @@
+   endif()
+ endif()
+ 
+-pkg_check_modules(minizip minizip)
++#pkg_check_modules(minizip minizip)
+ if(minizip_FOUND)
+   set(MINIZIP_INCLUDE_DIR ${minizip_INCLUDE_DIRS})
+ else()
 --- a/dom/external-libs/minizip-1.1/zip.c
 +++ b/dom/external-libs/minizip-1.1/zip.c
 @@ -1245,7 +1245,7 @@
@@ -55,3 +66,14 @@
      const std::string& randomSegment = cdom::getRandomFileName();
      std::string tmpDir = dir + cdom::getFileSeparator() + randomSegment + cdom::getFileSeparator();
 
+--- a/dom/src/dae/daeMetaElement.cpp
++++ b/dom/src/dae/daeMetaElement.cpp
+@@ -175,7 +175,7 @@
+     else
+         _metaAttributes.append(attr);
+ 
+-    if ((attr->getName() != NULL) &&
++    if ((attr->getName()) &&
+         (strcmp(attr->getName(),"id") == 0)) {
+         _metaID = attr;
+         _isTrackableForQueries = true;

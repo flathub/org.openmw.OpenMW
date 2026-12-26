@@ -1,7 +1,7 @@
 ---
 app-id: org.openmw.OpenMW
 runtime: org.kde.Platform
-runtime-version: '6.11'
+runtime-version: '6.12'
 sdk: org.kde.Sdk
 command: openmw-launcher
 rename-appdata-file: openmw.appdata.xml
@@ -17,14 +17,17 @@ build-options:
   cxxflags: -O2 -g
 cleanup:
   - /include
-  - /lib/pkgconfig
   - /lib/cmake
-  - /share/pkgconfig
-  - /share/aclocal
-  - /share/doc
+  - /lib/pkgconfig
   - /man
-  - /share/man
+  - /share/aclocal
+  - /share/boost_predef
+  - /share/cmake
+  - /share/doc
+  - /share/glm
   - /share/gtk-doc
+  - /share/man
+  - /share/pkgconfig
   - /share/vala
   - '*.la'
   - '*.a'
@@ -183,30 +186,6 @@ modules:
           project-id: 5284
           url-template: https://github.com/jbeder/yaml-cpp/archive/yaml-cpp-$version.tar.gz
 
-  # Bump Vulkan headers+loader, until KDE platform 6.12
-  - name: vulkan-headers
-    buildsystem: cmake-ninja
-    config-opts:
-      - -DVULKAN_HEADERS_ENABLE_TESTS=no
-    sources:
-      - type: archive
-        url: https://github.com/KhronosGroup/Vulkan-Headers/archive/v1.4.357.tar.gz
-        sha256: 7dc0dbcf1d49dd3d7da3761c251c6097dfbaac475321a4a8a99269d3d5abecdc
-        x-checker-data:
-          type: anitya
-          project-id: 5284
-          url-template: https://github.com/KhronosGroup/Vulkan-Headers/archive/v$version.tar.gz
-  - name: vulkan-loader
-    buildsystem: cmake-ninja
-    sources:
-      - type: archive
-        url: https://github.com/KhronosGroup/Vulkan-Loader/archive/v1.4.357.tar.gz
-        sha256: 54fa49715782b919092c8353a8a7656180cad1a1b6879b61845e77c261edb2e7
-        x-checker-data:
-          type: anitya
-          project-id: 230557
-          url-template: https://github.com/KhronosGroup/Vulkan-Loader/archive/v$version.tar.gz
-
   - name: vulkan-memory-allocator
     buildsystem: cmake-ninja
     config-opts:
@@ -262,10 +241,6 @@ modules:
           url-query: '"https://github.com/luau-lang/luau/archive/" + $version + ".tar.gz"'
       - type: patch
         path: clockwork-flatpak.patch
-      # The Vulkan version test finds the platform loader instead of the application one, so drop the version requirement to the one in the platform during generation
-      - type: shell
-        commands:
-          - sed -e 's/1.4.335/1.4.321/' -i CMakeLists.txt
       - type: shell
         commands:
           - sed -i 's:>org.openmw.launcher.desktop<:>org.openmw.OpenMW.desktop<:'
