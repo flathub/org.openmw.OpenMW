@@ -1,7 +1,7 @@
 ---
 app-id: org.openmw.OpenMW
 runtime: org.kde.Platform
-runtime-version: '6.11'
+runtime-version: '6.12'
 sdk: org.kde.Sdk
 command: openmw-launcher
 rename-appdata-file: openmw.appdata.xml
@@ -17,14 +17,17 @@ build-options:
   cxxflags: -O2 -g
 cleanup:
   - /include
-  - /lib/pkgconfig
   - /lib/cmake
-  - /share/pkgconfig
-  - /share/aclocal
-  - /share/doc
+  - /lib/pkgconfig
   - /man
-  - /share/man
+  - /share/aclocal
+  - /share/boost_predef
+  - /share/cmake
+  - /share/doc
+  - /share/glm
   - /share/gtk-doc
+  - /share/man
+  - /share/pkgconfig
   - /share/vala
   - '*.la'
   - '*.a'
