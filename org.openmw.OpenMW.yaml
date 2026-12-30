@@ -231,7 +231,7 @@ modules:
       - type: git
         url: https://gitlab.com/OursCodeur/openmw.git
         # branch: clockwork-alpha
-        commit: 863af91882d4a4ba8da98a96039c295cee38cd7a
+        commit: d65faf4999a0163d48d3d25deab9bdfe95d96d79
       - type: archive
         url: https://github.com/luau-lang/luau/archive/0.751.tar.gz
         sha256: d3646b335c301c2a178ebf4569d4e850941a98ae0a48c53e23d60ce002302112
