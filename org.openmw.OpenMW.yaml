@@ -225,23 +225,23 @@ modules:
       - -DOPENMW_USE_SYSTEM_VMA=yes
       - -DOPENMW_USE_SYSTEM_VULKAN_HEADERS=yes
       - -DOPENMW_USE_VULKAN=yes
+      - -DFETCHCONTENT_FULLY_DISCONNECTED=ON
+      - -DFETCHCONTENT_SOURCE_DIR_LUAU=../_deps/luau
     sources:
       - type: git
         url: https://gitlab.com/OursCodeur/openmw.git
         # branch: clockwork-alpha
-        commit: 2461b2344890b2df67cf861fdcd34ad9bb001b08
+        commit: d65faf4999a0163d48d3d25deab9bdfe95d96d79
       - type: archive
         url: https://github.com/luau-lang/luau/archive/0.751.tar.gz
         sha256: d3646b335c301c2a178ebf4569d4e850941a98ae0a48c53e23d60ce002302112
-        dest: extern/luau
+        dest: _deps/luau
         x-checker-data:
           type: json
           url: https://api.github.com/repos/luau-lang/luau/releases/latest
           version-query: .tag_name
           timestamp-query: .published_at
           url-query: '"https://github.com/luau-lang/luau/archive/" + $version + ".tar.gz"'
-      - type: patch
-        path: clockwork-flatpak.patch
       - type: shell
         commands:
           - sed -i 's:>org.openmw.launcher.desktop<:>org.openmw.OpenMW.desktop<:'
